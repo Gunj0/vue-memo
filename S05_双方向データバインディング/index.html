@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>双方向データバインディング</title>
+  </head>
+  <body>
+    <div id="app">
+      <!-- v-model ディレクティブで双方向データバインディング -->
+      <input type="text" v-model="message" />
+      <p>{{ message }}</p>
+      <p>{{ $data }}</p>
+    </div>
+    <script src="https://unpkg.com/vue@latest"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -9,14 +9,22 @@
     <div id="app">
       <!-- v-bind ディレクティブで input の value をバインディング -->
       <input type="text" v-bind:value="message" />
+      <!-- v-bind は省略できる -->
+      <input type="text" :value="message" />
 
       <!-- v-if ディレクティブで条件付きレンダリング -->
       <p v-if="showMessage">{{ message }}</p>
 
       <!-- v-for ディレクティブでリストをレンダリング -->
+      <!-- key 属性があることで Vue が効率的にリストを更新できる -->
       <ol>
         <li v-for="item in items" :key="item">{{ item }}</li>
       </ol>
+
+      <!-- オブジェクトのプロパティを表示 -->
+      <ul>
+        <li v-for="(value, key) in user" :key="key">{{ key }}: {{ value }}</li>
+      </ul>
     </div>
     <script src="https://unpkg.com/vue@latest"></script>
     <script src="script.js"></script>
