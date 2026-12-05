@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todoアプリ</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- buttonクリック時の画面更新を防ぐためsubmitイベントを無効化 -->
+      <form v-on:submit.prevent>
+        <!-- v-modelで入力値を双方向バインド -->
+        <input type="text" v-model="newTodo" />
+        <!-- v-on:clickでaddItemメソッドを呼び出す -->
+        <button v-on:click="addItem">追加</button>
+      </form>
+      <ul>
+        <!-- Todoリストを表示 -->
+        <li v-for="(todo, index) in todos" :key="todo.item">
+          <!-- v-modelで完了状態を双方向バインド -->
+          <input type="checkbox" v-model="todo.isDone" />
+          <!-- isDone=trueならdoneクラスを付与 -->
+          <span v-bind:class="{ done: todo.isDone }">{{ todo.item }}</span>
+          <!-- v-on:clickでremoveItemメソッドを呼び出す -->
+          <button v-on:click="removeItem(index)">削除</button>
+        </li>
+      </ul>
+      <!-- デバッグ用にデータを表示 -->
+      <pre>{{ $data }}</pre>
+    </div>
+  </body>
+  <script src="https://unpkg.com/vue@latest"></script>
+  <script src="script.js"></script>
+</html>
