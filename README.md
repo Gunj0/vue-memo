@@ -28,7 +28,7 @@
 
 - `pnpm outdated` で更新可能なパッケージを確認
 - `pnpm update` でパッケージを最新に更新
-- `pnpm update --latest` でパッケージを最新のメジャーバージョンに更新
+- `pnpm update --latest` で指定範囲を無視して最新に更新
 
 ## Author
 
