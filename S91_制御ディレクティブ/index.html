@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>制御ディレクティブ</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <h2>v-once : 初回だけレンダリング</h2>
+      <p>v-onceなし: {{ message }}</p>
+      <p v-once>v-onceあり: {{ message }}</p>
+      <button @click="message = '更新！'">更新</button>
+
+      <h2>v-pre : 要素内のテンプレート構文を無視</h2>
+      <p v-pre>v-preあり: {{ message }}</p>
+
+      <h2>v-html : 要素内のHTMLをレンダリング, XSSに注意</h2>
+      <p v-html="htmlMessage"></p>
+
+      <h2>
+        v-cloak : コンパイル後に属性が外れる,
+        CSSでコンパイル前の表示制御ができる
+      </h2>
+      <!-- スーパーリロードで確認可能 -->
+      <p v-cloak>v-cloakあり: {{ message }}</p>
+      <p>v-cloakなし: {{ message }}</p>
+
+      <h2>v-text : 要素内のテキストを置き換える</h2>
+      <!-- 基本的にマスタッシュ構文を使えばよいため、あまり使用しない -->
+      <p v-text="message"></p>
+    </div>
+  </body>
+  <script src="https://unpkg.com/vue@latest"></script>
+  <script src="script.js"></script>
+</html>

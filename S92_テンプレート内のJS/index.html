@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>テンプレート内のJS</title>
+  </head>
+  <body>
+    <div id="app">
+      <!-- テンプレート内ではJSの式が使える -->
+      <p>{{ message.split("").reverse().join("") }}</p>
+      <p>{{ number + 1 }}</p>
+      <p>{{ isActive ? 'Active' : 'Inactive' }}</p>
+
+      <!-- 文は使えない -->
+      <!-- <p>{{ const x = 1 }}</p> -->
+    </div>
+    <script src="https://unpkg.com/vue@latest"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
